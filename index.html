@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en" data-tab="strategic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Case Against Simple pLTV | Ballistic Hero</title>
+<style>
+:root {
+  --bg: #fafaf7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1efe8;
+  --text: #2c2c2a;
+  --text-muted: #5f5e5a;
+  --text-hint: #888780;
+  --border: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.15);
+  --accent: #185fa5;
+  --accent-bg: #e6f1fb;
+  --accent-text: #0c447c;
+  --success: #3b6d11;
+  --success-bg: #eaf3de;
+  --danger: #a32d2d;
+  --danger-bg: #fcebeb;
+  --neutral-bg: #f1efe8;
+  --neutral-text: #444441;
+  --purple: #534ab7;
+  --purple-bg: #eeedfe;
+  --purple-text: #3c3489;
+  --teal: #0f6e56;
+  --teal-bg: #e1f5ee;
+  --teal-text: #085041;
+  --amber: #854f0b;
+  --amber-bg: #faeeda;
+  --amber-text: #633806;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+[data-theme="dark"] {
+  --bg: #1a1a1a;
+  --bg-surface: #242424;
+  --bg-subtle: #2c2c2a;
+  --text: #e8e6df;
+  --text-muted: #a8a6a0;
+  --text-hint: #888780;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.15);
+  --accent: #85b7eb;
+  --accent-bg: #0c447c;
+  --accent-text: #b5d4f4;
+  --success: #97c459;
+  --success-bg: #27500a;
+  --danger: #f09595;
+  --danger-bg: #791f1f;
+  --neutral-bg: #2c2c2a;
+  --neutral-text: #d3d1c7;
+  --purple: #afa9ec;
+  --purple-bg: #3c3489;
+  --purple-text: #cecbf6;
+  --teal: #5dcaa5;
+  --teal-bg: #085041;
+  --teal-text: #9fe1cb;
+  --amber: #ef9f27;
+  --amber-bg: #633806;
+  --amber-text: #fac775;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; transition: background 0.2s ease, color 0.2s ease; -webkit-font-smoothing: antialiased; }
+.header { position: sticky; top: 0; background: var(--bg); border-bottom: 0.5px solid var(--border); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 100; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); flex-wrap: wrap; gap: 12px; }
+.header-label { font-size: 12px; color: var(--text-hint); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+.controls { display: flex; gap: 8px; }
+.toggle-group { display: flex; border: 0.5px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+.toggle-btn { background: transparent; border: none; padding: 6px 12px; font-size: 13px; font-weight: 500; color: var(--text-muted); cursor: pointer; transition: all 0.15s ease; font-family: inherit; }
+.toggle-btn:hover { background: var(--bg-subtle); color: var(--text); }
+.toggle-btn.active { background: var(--accent); color: white; }
+[data-theme="dark"] .toggle-btn.active { background: var(--accent); color: #0c1220; }
+.tab-nav { background: var(--bg); border-bottom: 0.5px solid var(--border); padding: 0 24px; display: flex; gap: 4px; position: sticky; top: 60px; z-index: 99; overflow-x: auto; }
+.tab-btn { background: transparent; border: none; padding: 14px 20px; font-size: 14px; font-weight: 500; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s ease; font-family: inherit; white-space: nowrap; }
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.container { max-width: 760px; margin: 0 auto; padding: 48px 24px 96px; }
+.eyebrow { font-size: 12px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; text-align: center; margin-bottom: 16px; }
+.title { font-size: 36px; font-weight: 500; color: var(--accent); text-align: center; margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.2; }
+.subtitle { font-size: 18px; color: var(--text-muted); text-align: center; font-style: italic; margin-bottom: 8px; line-height: 1.4; }
+.meta { font-size: 14px; color: var(--text-hint); text-align: center; margin-bottom: 64px; }
+.meta hr { border: none; border-top: 0.5px solid var(--border); margin: 32px auto 0; max-width: 120px; }
+h1.section { font-size: 26px; font-weight: 500; color: var(--accent); margin: 48px 0 16px; letter-spacing: -0.01em; }
+h2.section { font-size: 19px; font-weight: 500; color: var(--text); margin: 32px 0 12px; }
+h3.section { font-size: 15px; font-weight: 500; color: var(--text-muted); margin: 24px 0 8px; letter-spacing: 0.01em; }
+p { margin-bottom: 16px; }
+p.lead { font-size: 17px; color: var(--text); }
+ul { margin: 0 0 20px 0; padding-left: 24px; }
+ul li { margin-bottom: 8px; }
+strong { font-weight: 500; color: var(--text); }
+code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-subtle); padding: 1px 6px; border-radius: 4px; color: var(--accent-text); }
+[data-theme="dark"] code { background: var(--bg-subtle); color: var(--accent); }
+.callout { border-left: 3px solid var(--accent); background: var(--accent-bg); padding: 16px 20px; margin: 24px 0; border-radius: 0 8px 8px 0; }
+.callout-title { font-size: 13px; font-weight: 500; color: var(--accent-text); margin-bottom: 8px; letter-spacing: 0.02em; }
+.callout-body { font-size: 15px; color: var(--accent-text); line-height: 1.65; }
+.callout-body p:last-child { margin-bottom: 0; }
+.callout-body p + p { margin-top: 10px; }
+.callout.success { border-left-color: var(--success); background: var(--success-bg); }
+.callout.success .callout-title, .callout.success .callout-body { color: var(--success); }
+[data-theme="dark"] .callout.success .callout-title, [data-theme="dark"] .callout.success .callout-body { color: #c0dd97; }
+.callout.danger { border-left-color: var(--danger); background: var(--danger-bg); }
+.callout.danger .callout-title, .callout.danger .callout-body { color: var(--danger); }
+[data-theme="dark"] .callout.danger .callout-title, [data-theme="dark"] .callout.danger .callout-body { color: #f7c1c1; }
+.callout.purple { border-left-color: var(--purple); background: var(--purple-bg); }
+.callout.purple .callout-title, .callout.purple .callout-body { color: var(--purple-text); }
+[data-theme="dark"] .callout.purple .callout-title, [data-theme="dark"] .callout.purple .callout-body { color: var(--purple-text); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 24px; }
+.col-card { padding: 16px; border-radius: 8px; font-size: 14px; }
+.col-card.good { background: var(--success-bg); border: 0.5px solid var(--success); }
+.col-card.good .col-title { color: var(--success); }
+[data-theme="dark"] .col-card.good .col-title { color: #c0dd97; }
+[data-theme="dark"] .col-card.good { color: #c0dd97; }
+.col-card.bad { background: var(--danger-bg); border: 0.5px solid var(--danger); }
+.col-card.bad .col-title { color: var(--danger); }
+[data-theme="dark"] .col-card.bad .col-title { color: #f7c1c1; }
+[data-theme="dark"] .col-card.bad { color: #f7c1c1; }
+.col-title { font-weight: 500; font-size: 14px; margin-bottom: 10px; }
+.col-card ul { margin: 0; padding-left: 16px; list-style: none; }
+.col-card li { margin-bottom: 4px; padding-left: 0; position: relative; }
+.col-card li::before { content: "—"; margin-right: 6px; opacity: 0.6; }
+.col-card .highlight { margin-top: 8px; padding-top: 8px; border-top: 0.5px solid currentColor; font-weight: 500; opacity: 0.95; }
+.matrix { display: grid; grid-template-columns: 140px 1fr 1fr; gap: 4px; margin: 20px 0 24px; font-size: 13px; }
+.matrix-header { padding: 10px 12px; background: var(--accent); color: white; font-weight: 500; border-radius: 6px; font-size: 13px; }
+[data-theme="dark"] .matrix-header { color: #0c1220; }
+.matrix-label { padding: 16px 12px; background: var(--neutral-bg); color: var(--neutral-text); font-weight: 500; border-radius: 6px; display: flex; align-items: center; }
+.matrix-cell { padding: 14px 14px; border-radius: 6px; }
+.matrix-cell.amplify { background: var(--success-bg); color: var(--success); }
+[data-theme="dark"] .matrix-cell.amplify { color: #c0dd97; }
+.matrix-cell.intervene { background: var(--danger-bg); color: var(--danger); }
+[data-theme="dark"] .matrix-cell.intervene { color: #f7c1c1; }
+.matrix-cell.cultivate { background: var(--accent-bg); color: var(--accent-text); }
+.matrix-cell.release { background: var(--neutral-bg); color: var(--neutral-text); }
+.matrix-cell-title { font-weight: 500; font-size: 13px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+.matrix-cell-body { font-size: 13px; line-height: 1.5; opacity: 0.9; }
+.industry-table { width: 100%; border-collapse: collapse; margin: 20px 0 24px; font-size: 13px; }
+.industry-table th { background: var(--accent); color: white; padding: 10px 12px; text-align: left; font-weight: 500; font-size: 12px; }
+[data-theme="dark"] .industry-table th { color: #0c1220; }
+.industry-table th:first-child { border-radius: 6px 0 0 6px; }
+.industry-table th:last-child { border-radius: 0 6px 6px 0; }
+.industry-table td { padding: 10px 12px; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+.industry-table tr:last-child td { border-bottom: none; font-weight: 500; color: var(--accent); }
+[data-theme="dark"] .industry-table tr:last-child td { color: var(--accent); }
+.section-divider { height: 0.5px; background: var(--border); margin: 48px 0; }
+.footer-note { font-size: 13px; color: var(--text-hint); text-align: center; margin-top: 64px; padding-top: 24px; border-top: 0.5px solid var(--border); font-style: italic; }
+.arch-diagram { background: var(--bg-surface); border: 0.5px solid var(--border); border-radius: 12px; padding: 24px 16px; margin: 24px 0; }
+.arch-diagram svg { width: 100%; height: auto; display: block; }
+.diagram-caption { font-size: 12px; color: var(--text-hint); text-align: center; margin-top: 12px; font-style: italic; }
+.feature-table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 13px; background: var(--bg-surface); border-radius: 8px; overflow: hidden; border: 0.5px solid var(--border); }
+.feature-table th { background: var(--bg-subtle); color: var(--text); padding: 10px 12px; text-align: left; font-weight: 500; font-size: 12px; border-bottom: 0.5px solid var(--border); }
+.feature-table td { padding: 12px; border-bottom: 0.5px solid var(--border); vertical-align: top; font-size: 13px; }
+.feature-table tr:last-child td { border-bottom: none; }
+.feature-table td:first-child { font-weight: 500; color: var(--text); width: 28%; }
+.feature-table td:nth-child(2) { color: var(--success); width: 36%; }
+[data-theme="dark"] .feature-table td:nth-child(2) { color: #c0dd97; }
+.feature-table td:nth-child(3) { color: var(--danger); width: 36%; }
+[data-theme="dark"] .feature-table td:nth-child(3) { color: #f7c1c1; }
+.segment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 32px; }
+.segment-card { border-radius: 12px; padding: 18px 20px; border: 0.5px solid var(--border); background: var(--bg-surface); position: relative; }
+.segment-card.s1 { border-left: 3px solid var(--success); background: var(--success-bg); }
+.segment-card.s2 { border-left: 3px solid var(--danger); background: var(--danger-bg); }
+.segment-card.s3 { border-left: 3px solid var(--accent); background: var(--accent-bg); }
+.segment-card.s4 { border-left: 3px solid var(--text-muted); background: var(--neutral-bg); }
+.segment-tag { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; background: rgba(0,0,0,0.06); }
+[data-theme="dark"] .segment-tag { background: rgba(255,255,255,0.08); }
+.segment-card.s1 .segment-tag, .segment-card.s1 .segment-name, .segment-card.s1 .segment-desc { color: var(--success); }
+[data-theme="dark"] .segment-card.s1 .segment-tag, [data-theme="dark"] .segment-card.s1 .segment-name, [data-theme="dark"] .segment-card.s1 .segment-desc { color: #c0dd97; }
+.segment-card.s2 .segment-tag, .segment-card.s2 .segment-name, .segment-card.s2 .segment-desc { color: var(--danger); }
+[data-theme="dark"] .segment-card.s2 .segment-tag, [data-theme="dark"] .segment-card.s2 .segment-name, [data-theme="dark"] .segment-card.s2 .segment-desc { color: #f7c1c1; }
+.segment-card.s3 .segment-tag, .segment-card.s3 .segment-name, .segment-card.s3 .segment-desc { color: var(--accent-text); }
+[data-theme="dark"] .segment-card.s3 .segment-tag, [data-theme="dark"] .segment-card.s3 .segment-name, [data-theme="dark"] .segment-card.s3 .segment-desc { color: var(--accent); }
+.segment-card.s4 .segment-tag, .segment-card.s4 .segment-name, .segment-card.s4 .segment-desc { color: var(--neutral-text); }
+.segment-name { font-size: 16px; font-weight: 500; margin-bottom: 6px; letter-spacing: -0.01em; }
+.segment-desc { font-size: 13px; line-height: 1.55; opacity: 0.92; }
+.segment-stats { margin-top: 12px; padding-top: 10px; border-top: 0.5px solid currentColor; font-size: 12px; opacity: 0.85; font-family: var(--font-mono); }
+.playbook-block { background: var(--bg-surface); border: 0.5px solid var(--border); border-radius: 12px; padding: 20px 22px; margin: 16px 0; }
+.playbook-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 0.5px solid var(--border); }
+.playbook-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 14px; flex-shrink: 0; }
+.playbook-icon.ua { background: var(--accent-bg); color: var(--accent-text); }
+.playbook-icon.live { background: var(--purple-bg); color: var(--purple-text); }
+.playbook-icon.pub { background: var(--teal-bg); color: var(--teal-text); }
+[data-theme="dark"] .playbook-icon.ua { color: var(--accent); }
+.playbook-title { font-size: 16px; font-weight: 500; color: var(--text); }
+.playbook-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.action-row { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+.action-row:last-child { border-bottom: none; }
+.action-segment { font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 2px; }
+.action-segment.s1 { color: var(--success); }
+[data-theme="dark"] .action-segment.s1 { color: #c0dd97; }
+.action-segment.s2 { color: var(--danger); }
+[data-theme="dark"] .action-segment.s2 { color: #f7c1c1; }
+.action-segment.s3 { color: var(--accent); }
+.action-segment.s4 { color: var(--text-muted); }
+.action-text { color: var(--text); line-height: 1.55; }
+.stage-timeline { margin: 20px 0 24px; border-left: 2px solid var(--border-strong); padding-left: 0; }
+.stage-item { position: relative; padding: 0 0 24px 24px; margin-left: 0; }
+.stage-item::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.stage-item.done::before { background: var(--accent); }
+.stage-label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.stage-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.stage-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+[data-tab="strategic"] .tab-playbook { display: none; }
+[data-tab="playbook"] .tab-strategic { display: none; }
+[data-lang="en"] .vn { display: none; }
+[data-lang="vn"] .en { display: none; }
+@media (max-width: 640px) {
+  .container { padding: 32px 16px 64px; }
+  .title { font-size: 28px; }
+  .subtitle { font-size: 16px; }
+  h1.section { font-size: 22px; }
+  .two-col, .segment-grid { grid-template-columns: 1fr; }
+  .matrix { grid-template-columns: 1fr; gap: 6px; }
+  .matrix-header { text-align: center; }
+  .header { padding: 10px 16px; flex-direction: column; gap: 8px; align-items: stretch; }
+  .header-label { text-align: center; }
+  .controls { justify-content: center; }
+  .tab-nav { padding: 0 8px; top: 110px; }
+  .tab-btn { padding: 12px 14px; font-size: 13px; }
+  .feature-table td { font-size: 12px; padding: 10px; }
+  .action-row { grid-template-columns: 1fr; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-label">
+    <span class="en">pLTV Strategy &amp; Platform</span>
+    <span class="vn">Chiến Lược &amp; Nền Tảng pLTV</span>
+  </div>
+  <div class="controls">
+    <div class="toggle-group" role="group" aria-label="Language">
+      <button class="toggle-btn active" data-lang-set="en">EN</button>
+      <button class="toggle-btn" data-lang-set="vn">VN</button>
+    </div>
+    <div class="toggle-group" role="group" aria-label="Theme">
+      <button class="toggle-btn active" data-theme-set="light">Light</button>
+      <button class="toggle-btn" data-theme-set="dark">Dark</button>
+    </div>
+  </div>
+</header>
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab-set="strategic">
+    <span class="en">Strategic Case</span>
+    <span class="vn">Lập Luận Chiến Lược</span>
+  </button>
+  <button class="tab-btn" data-tab-set="playbook">
+    <span class="en">Operational Playbook</span>
+    <span class="vn">Cẩm Nang Vận Hành</span>
+  </button>
+</nav>
+<main class="container">
+<div class="tab-strategic">
+<div class="en">
+  <div class="eyebrow">Strategic Position Paper</div>
+  <h1 class="title">The Case Against Simple pLTV</h1>
+  <p class="subtitle">Why long-term whale revenue depends on community, not extraction</p>
+  <div class="meta">
+    Ballistic Hero — Global &nbsp;·&nbsp; Strategic Evolution of the pLTV Framework<br>
+    For: Executive Leadership &amp; Marketing / UA Leadership
+    <hr>
+  </div>
+
+  <h1 class="section">Executive summary</h1>
+  <p class="lead">Our current pLTV model is a strong technical foundation, but it optimizes for the wrong target. It predicts whale revenue at D30 with 96.5% top-decile capture — a genuine engineering achievement. The strategic problem is that D30 whale revenue is not the business we are actually in.</p>
+
+  <div class="callout">
+    <div class="callout-title">The core thesis</div>
+    <div class="callout-body">Whales do not pay for game content. They pay for status, meaning, and social presence inside a living community. Without a healthy long-tail audience, whale spending loses the very thing that makes it worth doing — and whales churn violently. A pLTV model that optimizes whale acquisition while treating non-payers as wasted spend is systematically degrading the asset that produces whale revenue in the first place.</div>
+  </div>
+
+  <p>This paper argues three things:</p>
+  <ul>
+    <li>The existing pLTV framework should evolve from whale prediction to <strong>ecosystem optimization</strong>.</li>
+    <li>Non-payers are not failed customers — they are the <strong>product inventory</strong> that makes whale spending meaningful.</li>
+    <li>The most valuable whales are <strong>long-sustained whales embedded in communities</strong>, not the ones who spend fastest in the first 72 hours.</li>
+  </ul>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">1. Who is the whale, really?</h1>
+  <p>Most discussion of whales focuses on what they spend. That is the wrong starting point. To build a sustainable whale economy we have to start with what they are trying to achieve — their intent — because that is what the product must deliver to keep receiving their money.</p>
+
+  <h2 class="section">The whale persona: intent, not demographics</h2>
+  <p>Research on F2P whales in action and strategy games consistently finds that whales are not primarily buying power, progression, or cosmetics. They are buying:</p>
+  <ul>
+    <li><strong>An audience to perform for</strong> — guild members, PvP opponents, leaderboard viewers who witness their presence.</li>
+    <li><strong>A comparison class to stand above</strong> — being "top 1%" only has meaning if there is a visible 99%.</li>
+    <li><strong>A social identity they cannot easily get elsewhere</strong> — VIP tiers, whale badges, clan leadership, being "known" on a server.</li>
+    <li><strong>A living, responsive environment</strong> — a world that reacts to their spending with real social consequences, not just stat changes.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="callout-title">What this means</div>
+    <div class="callout-body">A whale in an empty game is not a whale anymore. The whale's willingness to pay is not intrinsic — it is conditional on the ecosystem around them remaining alive, populated, and responsive.</div>
+  </div>
+
+  <h2 class="section">Two types of whales we already have</h2>
+  <p>The data already separates two distinct whale archetypes, though our current model treats them identically:</p>
+
+  <div class="two-col">
+    <div class="col-card good">
+      <div class="col-title">The Sustained Whale</div>
+      <ul>
+        <li>Plays consistently across weeks</li>
+        <li>Embedded in a guild / alliance</li>
+        <li>Spending follows progression milestones</li>
+        <li>Healthy playtime-to-spend ratio</li>
+      </ul>
+      <div class="highlight">Stays 12–24+ months</div>
+    </div>
+    <div class="col-card bad">
+      <div class="col-title">The Distressed Whale</div>
+      <ul>
+        <li>Spikes on specific emotional triggers</li>
+        <li>Spending after PvP losses or at 2–4am</li>
+        <li>Escalates rapidly (&lt;$1 to $100+ in days)</li>
+        <li>Pays without playing; chargebacks common</li>
+      </ul>
+      <div class="highlight">Churns in 2–4 months</div>
+    </div>
+  </div>
+
+  <p>Both archetypes look similar in their first 72 hours. The current model cannot distinguish them, so it bids 78.81x on both. Over a 12-month window, the first archetype delivers multiples of the second — and the second generates disproportionate chargebacks, negative reviews, and support costs.</p>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">2. What whales are really buying: the concert analogy</h1>
+
+  <div class="callout">
+    <div class="callout-title">The concert economy</div>
+    <div class="callout-body">
+      <p>At a stadium concert, a handful of VIPs pay $5,000 for front-row meet-and-greet packages. Most attendees paid $80 for regular seats. Some got nosebleeds at $30. The stadium fills.</p>
+      <p>The VIP is not paying $5,000 for a chair that's 4 meters closer. They are paying for the experience of being the VIP at a real concert with a real crowd. If the stadium were 80% empty, their $5,000 experience would collapse — because what they were actually buying has disappeared.</p>
+    </div>
+  </div>
+
+  <p>Ballistic Hero operates on exactly the same economic logic:</p>
+  <ul>
+    <li>The whale buys status in front of an audience, not stats.</li>
+    <li>The 99% non-payers are not "wasted marketing spend" — they are the crowd that gives the venue its meaning.</li>
+    <li>Remove the crowd and the VIP experience collapses, regardless of how good the product technically is.</li>
+  </ul>
+
+  <h2 class="section">The same logic, different industries</h2>
+  <table class="industry-table">
+    <thead><tr><th>Industry</th><th>The "whales"</th><th>The "audience"</th></tr></thead>
+    <tbody>
+      <tr><td>Opera</td><td>$50k box donors</td><td>$30 balcony tickets</td></tr>
+      <tr><td>Luxury nightclubs</td><td>Bottle service tables</td><td>General admission crowd</td></tr>
+      <tr><td>Sports stadiums</td><td>Corporate suites</td><td>General seating</td></tr>
+      <tr><td>F2P games</td><td>0.96% whales (81.3% rev)</td><td>99% free players</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">The strategic insight</div>
+    <div class="callout-body">The audience is not a marketing cost. The audience is <strong>product inventory</strong>. In the F2P economy, what we sell to whales is — among other things — access to the attention, respect, and social context of the 99%. Treating that 99% as marketing inefficiency is a category error.</div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">3. Why simple pLTV systematically undermines the business</h1>
+  <p>Once we accept that community is the product, the limitations of the current framework become visible. Each limitation is individually manageable; together, they compound into strategic risk.</p>
+
+  <h3 class="section">Limitation 1: A single-target objective</h3>
+  <p>Current pLTV predicts one number — D30 revenue per user. It cannot see long-term retention, community contribution, or distress. A UA system driven by this single number will systematically over-acquire short-burst payers and under-invest in the audience that sustains them.</p>
+
+  <h3 class="section">Limitation 2: "Suppress" as the only strategy for 99% of users</h3>
+  <p>The current segment table assigns 0.1x bid multipliers to 81.6% of the userbase. This treats audience retention as a cost-minimization problem. Over 12 months: thinning audience, emptier PvP queues, quieter chats. Whales don't articulate why they churn, but audience erosion is a leading indicator of whale churn 60–90 days later.</p>
+
+  <h3 class="section">Limitation 3: 78.81x on all whales equally</h3>
+  <p>The 78.81x multiplier is the highest-leverage signal in the system — and it treats sustained whales and distressed whales identically. Distress patterns propagate through lookalike audiences, creating a feedback loop where we acquire increasingly distressed cohorts over time, improving D30 metrics while degrading D365.</p>
+
+  <h3 class="section">Limitation 4: No feedback from post-acquisition reality</h3>
+  <p>The model scores at D3 and stops. It doesn't learn from which whales burned out, which filed chargebacks, which became community leaders. The model's understanding of "whale" never evolves beyond the initial training distribution.</p>
+
+  <div class="callout danger">
+    <div class="callout-title">The compounding effect</div>
+    <div class="callout-body">Each limitation individually is tolerable. Together, they create a pattern where the model gets better at acquiring D30 whale revenue while the ecosystem that sustains D365 whale revenue silently degrades. The metrics look excellent until they suddenly don't.</div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">4. The reframe: pLTV as ecosystem optimization</h1>
+  <p>The existing framework doesn't need replacement. It needs expansion. Instead of one predicted number per user, the model should produce a vector of predictions that together describe each user's role in the ecosystem.</p>
+
+  <h2 class="section">From one prediction to four</h2>
+  <ul>
+    <li><strong>Predicted revenue</strong> (current) — kept, but no longer the primary target.</li>
+    <li><strong>Predicted audience contribution</strong> — active days, PvP participation, guild membership. Non-payers with high audience value are product inventory, not wasted spend.</li>
+    <li><strong>Predicted whale sustainability</strong> — how long this user will remain a whale. A whale at $200/month for 18 months is worth far more than one at $500/month for 2 months.</li>
+    <li><strong>Predicted distress probability</strong> — compulsive-pattern signals used to trigger friction interventions, not bid amplification.</li>
+  </ul>
+
+  <h2 class="section">From one-dimensional table to two-dimensional matrix</h2>
+  <div class="matrix">
+    <div class="matrix-header"></div>
+    <div class="matrix-header">High sustainability</div>
+    <div class="matrix-header">Low sustainability (distress)</div>
+    <div class="matrix-label">High predicted revenue</div>
+    <div class="matrix-cell amplify">
+      <div class="matrix-cell-title">Amplify aggressively</div>
+      <div class="matrix-cell-body">The true target. Bid aggressively, seed lookalikes, invest in long-term retention.</div>
+    </div>
+    <div class="matrix-cell intervene">
+      <div class="matrix-cell-title">Intervene, do not amplify</div>
+      <div class="matrix-cell-body">Friction, soft spending caps, exclude from lookalike seeds. Protects users and reduces chargebacks.</div>
+    </div>
+    <div class="matrix-label">Low predicted revenue</div>
+    <div class="matrix-cell cultivate">
+      <div class="matrix-cell-title">Cultivate as audience</div>
+      <div class="matrix-cell-body">Modest bids, retention-focused experience. These users are the ecosystem.</div>
+    </div>
+    <div class="matrix-cell release">
+      <div class="matrix-cell-title">Release gracefully</div>
+      <div class="matrix-cell-body">No bids, no re-engagement spam. Low ROI in both revenue and ecosystem terms.</div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-title">The single highest-leverage change</div>
+    <div class="callout-body">Lookalike audiences should be seeded from the top-left quadrant only — sustained whales — not from all whales. Distress patterns propagate through lookalike modeling. A narrower, healthier seed produces fewer D30 whales but dramatically more D365 whale-months, and fewer chargebacks. This change costs nothing to implement and is expected to increase long-term ROAS.</div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">5. Strategic implications</h1>
+  <p>The technical model changes are straightforward. The organizational changes are harder and more important.</p>
+
+  <h2 class="section">Shift primary KPIs from D30 to D180 / D365</h2>
+  <p>A D30 ROAS target is structurally aligned with whale extraction. A D180 or D365 target is aligned with ecosystem health. The same team, same budget, same model, measured on a longer horizon, will naturally make different decisions.</p>
+  <p><strong>This is the single most consequential change in this paper.</strong> Nothing else will hold if the core KPI remains D30.</p>
+
+  <h2 class="section">Add ecosystem health metrics alongside revenue</h2>
+  <ul>
+    <li>Whale-to-audience ratio (active whales vs. active non-whales who interact with them)</li>
+    <li>Audience retention among non-payers (leading indicator of whale churn 60–90 days out)</li>
+    <li>Whale loneliness metric (whales in empty guilds, whales with no PvP opposition)</li>
+    <li>Distress-flagged whale proportion and chargeback rate</li>
+  </ul>
+
+  <h2 class="section">Separate whale acquisition from whale welfare</h2>
+  <p>A single team cannot simultaneously optimize for whale acquisition volume and whale welfare. Banking learned this lesson painfully after 2008 when origination and risk assessment were split into separate functions. F2P gaming hasn't learned it yet — studios that do first will have a durable advantage.</p>
+
+  <div class="callout">
+    <div class="callout-title">From thesis to operations</div>
+    <div class="callout-body">The argument above is the "why." The <strong>Operational Playbook</strong> tab is the "how" — the architecture, the four operational segments, and the specific actions UA, liveops, and publishing teams take with each segment.</div>
+  </div>
+
+  <div class="footer-note">End of Strategic Case. Switch to "Operational Playbook" tab for the architecture and team actions.</div>
+
+</div>
+<div class="vn">
+  <div class="eyebrow">Tài Liệu Chiến Lược</div>
+  <h1 class="title">Lập Luận Chống Lại pLTV Đơn Giản</h1>
+  <p class="subtitle">Vì sao doanh thu whale dài hạn phụ thuộc vào cộng đồng, không phải khai thác</p>
+  <div class="meta">
+    Ballistic Hero — Global &nbsp;·&nbsp; Định Hướng Phát Triển Chiến Lược Cho Framework pLTV<br>
+    Dành cho: Ban Lãnh Đạo &amp; Lãnh Đạo Marketing / UA
+    <hr>
+  </div>
+
+  <h1 class="section">Tóm tắt cho lãnh đạo</h1>
+  <p class="lead">Mô hình pLTV hiện tại là một nền tảng kỹ thuật vững chắc, nhưng đang tối ưu sai mục tiêu. Mô hình dự đoán doanh thu whale tại D30 với 96.5% top-decile — một thành tựu kỹ thuật thực sự. Vấn đề chiến lược là doanh thu whale D30 không phải là lĩnh vực kinh doanh mà chúng ta đang thực sự tham gia.</p>
+
+  <div class="callout">
+    <div class="callout-title">Luận điểm cốt lõi</div>
+    <div class="callout-body">Whale không trả tiền để mua nội dung game. Họ trả tiền để mua địa vị, ý nghĩa và sự hiện diện xã hội bên trong một cộng đồng sống động. Thiếu đi lượng long-tail audience khỏe mạnh, chi tiêu của whale mất đi chính thứ khiến nó đáng giá — và whale rời bỏ game rất nhanh. Một mô hình pLTV tối ưu việc thu hút whale mà coi người không thanh toán là chi phí lãng phí đang làm hao mòn chính tài sản tạo ra doanh thu whale.</div>
+  </div>
+
+  <p>Tài liệu này đưa ra ba lập luận:</p>
+  <ul>
+    <li>Framework pLTV hiện tại cần tiến hóa từ dự đoán whale sang <strong>tối ưu hệ sinh thái</strong>.</li>
+    <li>Người không thanh toán không phải khách hàng thất bại — họ là <strong>kho hàng sản phẩm</strong> làm cho chi tiêu của whale có ý nghĩa.</li>
+    <li>Whale giá trị nhất là <strong>whale duy trì lâu dài, gắn bó với cộng đồng</strong>, không phải whale chi tiêu nhanh nhất trong 72 giờ đầu.</li>
+  </ul>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">1. Whale thực sự là ai?</h1>
+  <p>Phần lớn các cuộc thảo luận về whale tập trung vào số tiền họ chi. Đó là điểm bắt đầu sai. Để xây dựng một nền kinh tế whale bền vững, chúng ta phải bắt đầu từ điều họ muốn đạt được — ý định của họ — vì đó là điều sản phẩm phải mang lại để tiếp tục nhận được tiền của họ.</p>
+
+  <h2 class="section">Chân dung whale: ý định, không phải nhân khẩu học</h2>
+  <p>Các nghiên cứu về whale F2P trong game hành động và chiến thuật đều chỉ ra rằng whale không chủ yếu mua sức mạnh, tiến độ hay trang phục. Họ đang mua:</p>
+  <ul>
+    <li><strong>Một audience để thể hiện</strong> — thành viên guild, đối thủ PvP, người xem bảng xếp hạng chứng kiến sự hiện diện của họ.</li>
+    <li><strong>Một lớp so sánh để đứng trên</strong> — vị trí "top 1%" chỉ có ý nghĩa khi có một "99%" hữu hình.</li>
+    <li><strong>Một danh tính xã hội khó có được ở nơi khác</strong> — tier VIP, huy hiệu whale, lãnh đạo guild, được "biết đến" trên server.</li>
+    <li><strong>Một môi trường sống, có phản hồi</strong> — một thế giới phản ứng với chi tiêu của họ bằng hậu quả xã hội thực sự, không chỉ thay đổi chỉ số.</li>
+  </ul>
+
+  <div class="callout">
+    <div class="callout-title">Ý nghĩa</div>
+    <div class="callout-body">Một whale trong game trống vắng không còn là whale nữa. Sự sẵn sàng trả tiền của whale không phải nội tại — nó phụ thuộc vào việc hệ sinh thái xung quanh họ vẫn sống động, đông đúc và có phản hồi.</div>
+  </div>
+
+  <h2 class="section">Hai loại whale chúng ta đã có</h2>
+  <p>Dữ liệu đã phân biệt hai dạng whale rõ rệt, mặc dù mô hình hiện tại đang đối xử với họ như nhau:</p>
+
+  <div class="two-col">
+    <div class="col-card good">
+      <div class="col-title">Whale Bền Vững</div>
+      <ul>
+        <li>Chơi đều đặn qua nhiều tuần</li>
+        <li>Gắn bó với guild / liên minh</li>
+        <li>Chi tiêu theo các mốc tiến độ</li>
+        <li>Tỷ lệ thời gian chơi/chi tiêu lành mạnh</li>
+      </ul>
+      <div class="highlight">Duy trì 12–24+ tháng</div>
+    </div>
+    <div class="col-card bad">
+      <div class="col-title">Whale Kiệt Quệ</div>
+      <ul>
+        <li>Tăng đột biến theo cảm xúc cụ thể</li>
+        <li>Chi tiêu sau khi thua PvP hoặc lúc 2–4 giờ sáng</li>
+        <li>Leo thang nhanh (&lt;$1 đến $100+ trong vài ngày)</li>
+        <li>Trả tiền không chơi; chargeback phổ biến</li>
+      </ul>
+      <div class="highlight">Rời bỏ trong 2–4 tháng</div>
+    </div>
+  </div>
+
+  <p>Cả hai dạng trông giống nhau trong 72 giờ đầu. Mô hình hiện tại không thể phân biệt, do đó đặt giá 78.81x cho cả hai. Trong khung 12 tháng, dạng thứ nhất mang lại doanh thu gấp nhiều lần dạng thứ hai — và dạng thứ hai tạo ra tỷ lệ chargeback, đánh giá tiêu cực và chi phí hỗ trợ cao không tương xứng.</p>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">2. Whale thực sự đang mua gì: phép loại suy từ buổi hòa nhạc</h1>
+
+  <div class="callout">
+    <div class="callout-title">Nền kinh tế của buổi hòa nhạc</div>
+    <div class="callout-body">
+      <p>Tại một buổi hòa nhạc trong sân vận động, vài VIP trả $5,000 cho gói meet-and-greet hàng ghế đầu. Phần lớn khán giả trả $80 cho ghế thường. Một số khác ngồi ghế xa nhất với giá $30. Sân vận động được lấp đầy.</p>
+      <p>VIP không trả $5,000 cho một chiếc ghế gần hơn 4 mét. Họ trả tiền cho trải nghiệm được là VIP tại một buổi hòa nhạc thật với khán giả thật. Nếu sân vận động trống 80%, trải nghiệm $5,000 của họ sụp đổ — vì thứ họ thực sự mua đã biến mất.</p>
+    </div>
+  </div>
+
+  <p>Ballistic Hero vận hành theo đúng logic kinh tế đó:</p>
+  <ul>
+    <li>Whale mua địa vị trước audience, không mua chỉ số.</li>
+    <li>99% người không thanh toán không phải "chi phí marketing lãng phí" — họ là đám đông mang lại ý nghĩa cho sân khấu.</li>
+    <li>Mất đi đám đông, trải nghiệm VIP sụp đổ, bất kể sản phẩm về kỹ thuật tốt đến đâu.</li>
+  </ul>
+
+  <h2 class="section">Cùng logic, các ngành khác nhau</h2>
+  <table class="industry-table">
+    <thead><tr><th>Ngành</th><th>"Whale"</th><th>"Audience"</th></tr></thead>
+    <tbody>
+      <tr><td>Opera</td><td>Nhà tài trợ $50k</td><td>Vé ban công $30</td></tr>
+      <tr><td>Club hạng sang</td><td>Bàn bottle service</td><td>Khách phổ thông</td></tr>
+      <tr><td>Sân vận động</td><td>Khu doanh nghiệp</td><td>Khán đài phổ thông</td></tr>
+      <tr><td>Game F2P</td><td>0.96% whale (81.3% DT)</td><td>99% người chơi free</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">Insight chiến lược</div>
+    <div class="callout-body">Audience không phải chi phí marketing. Audience là <strong>kho hàng sản phẩm</strong>. Trong nền kinh tế F2P, thứ chúng ta bán cho whale là — trong số các thứ khác — quyền tiếp cận sự chú ý, sự tôn trọng và bối cảnh xã hội của 99% người chơi. Coi 99% đó là sự kém hiệu quả marketing là một sai lầm về phạm trù.</div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">3. Vì sao pLTV đơn giản làm xói mòn doanh nghiệp một cách hệ thống</h1>
+  <p>Một khi chấp nhận cộng đồng là sản phẩm, các hạn chế của framework hiện tại trở nên rõ ràng. Mỗi hạn chế riêng lẻ có thể quản lý; cộng gộp lại, chúng tạo thành rủi ro chiến lược.</p>
+
+  <h3 class="section">Hạn chế 1: Mục tiêu đơn mục</h3>
+  <p>pLTV hiện tại dự đoán một con số — doanh thu D30 mỗi người dùng. Nó không thấy retention dài hạn, đóng góp cộng đồng hay tín hiệu kiệt quệ. Một hệ thống UA được điều khiển bởi con số này sẽ một cách hệ thống thu hút quá mức các payer bùng nổ ngắn hạn và đầu tư thiếu vào audience duy trì họ.</p>
+
+  <h3 class="section">Hạn chế 2: "Suppress" là chiến lược duy nhất cho 99% người dùng</h3>
+  <p>Bảng phân khúc hiện tại gán hệ số thầu 0.1x cho 81.6% userbase. Cách này coi duy trì audience là bài toán tối thiểu hóa chi phí. Trong 12 tháng: audience mỏng dần, queue PvP trống, chat im lặng. Whale không nói rõ vì sao họ rời bỏ, nhưng sự xói mòn audience là chỉ báo sớm cho whale churn 60–90 ngày sau.</p>
+
+  <h3 class="section">Hạn chế 3: 78.81x cho mọi whale như nhau</h3>
+  <p>Hệ số 78.81x là tín hiệu đòn bẩy mạnh nhất trong hệ thống — và nó đối xử với whale bền vững và whale kiệt quệ giống hệt nhau. Các mẫu hình kiệt quệ lan truyền qua lookalike audience, tạo vòng phản hồi nơi chúng ta thu hút các cohort ngày càng kiệt quệ theo thời gian, cải thiện chỉ số D30 trong khi làm xấu đi D365.</p>
+
+  <h3 class="section">Hạn chế 4: Không có phản hồi từ thực tế sau thu hút</h3>
+  <p>Mô hình chấm điểm tại D3 rồi dừng. Nó không học từ việc whale nào đã kiệt quệ, ai đã chargeback, ai trở thành lãnh đạo cộng đồng. Hiểu biết về "whale" của mô hình không bao giờ tiến hóa quá phân phối huấn luyện ban đầu.</p>
+
+  <div class="callout danger">
+    <div class="callout-title">Hiệu ứng cộng gộp</div>
+    <div class="callout-body">Mỗi hạn chế riêng lẻ có thể chấp nhận được. Cộng lại, chúng tạo ra mẫu hình nơi mô hình ngày càng giỏi thu hút doanh thu whale D30 trong khi hệ sinh thái duy trì doanh thu whale D365 âm thầm xói mòn. Chỉ số nhìn có vẻ tuyệt vời cho đến khi đột nhiên không còn vậy.</div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">4. Định hướng mới: pLTV là tối ưu hệ sinh thái</h1>
+  <p>Framework pLTV hiện tại không cần thay thế. Nó cần được mở rộng. Thay vì một con số dự đoán mỗi người dùng, mô hình nên tạo ra một vector dự đoán cùng mô tả vai trò của mỗi người dùng trong hệ sinh thái.</p>
+
+  <h2 class="section">Từ một dự đoán thành bốn</h2>
+  <ul>
+    <li><strong>Doanh thu dự đoán</strong> (hiện tại) — giữ nguyên, nhưng không còn là mục tiêu chính.</li>
+    <li><strong>Đóng góp audience dự đoán</strong> — số ngày hoạt động, tham gia PvP, thành viên guild. Người không thanh toán có đóng góp audience cao là kho hàng sản phẩm, không phải chi phí lãng phí.</li>
+    <li><strong>Độ bền vững whale dự đoán</strong> — người dùng này sẽ duy trì whale bao lâu. Một whale $200/tháng trong 18 tháng có giá trị cao hơn nhiều so với whale $500/tháng trong 2 tháng.</li>
+    <li><strong>Xác suất kiệt quệ dự đoán</strong> — tín hiệu mẫu hình ám ảnh dùng để kích hoạt can thiệp tạo ma sát, không phải khuếch đại giá thầu.</li>
+  </ul>
+
+  <h2 class="section">Từ bảng một chiều thành ma trận hai chiều</h2>
+  <div class="matrix">
+    <div class="matrix-header"></div>
+    <div class="matrix-header">Bền vững cao</div>
+    <div class="matrix-header">Bền vững thấp (kiệt quệ)</div>
+    <div class="matrix-label">Doanh thu dự đoán cao</div>
+    <div class="matrix-cell amplify">
+      <div class="matrix-cell-title">Khuếch đại mạnh mẽ</div>
+      <div class="matrix-cell-body">Mục tiêu thực sự. Đặt giá thầu mạnh, tạo lookalike, đầu tư retention dài hạn.</div>
+    </div>
+    <div class="matrix-cell intervene">
+      <div class="matrix-cell-title">Can thiệp, không khuếch đại</div>
+      <div class="matrix-cell-body">Ma sát, hạn mức chi tiêu mềm, loại khỏi seed lookalike. Bảo vệ user và giảm chargeback.</div>
+    </div>
+    <div class="matrix-label">Doanh thu dự đoán thấp</div>
+    <div class="matrix-cell cultivate">
+      <div class="matrix-cell-title">Nuôi dưỡng là audience</div>
+      <div class="matrix-cell-body">Giá thầu vừa phải, trải nghiệm tập trung retention. Những người dùng này chính là hệ sinh thái.</div>
+    </div>
+    <div class="matrix-cell release">
+      <div class="matrix-cell-title">Giải phóng nhẹ nhàng</div>
+      <div class="matrix-cell-body">Không đặt giá thầu, không spam re-engagement. ROI thấp cả về doanh thu và hệ sinh thái.</div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-title">Thay đổi có đòn bẩy lớn nhất</div>
+    <div class="callout-body">Lookalike audience chỉ nên được seed từ góc trên-trái — whale bền vững — không phải từ tất cả whale. Các mẫu hình kiệt quệ lan truyền qua lookalike modeling. Một seed hẹp hơn, khỏe mạnh hơn tạo ra ít whale D30 hơn nhưng nhiều whale-tháng D365 hơn nhiều, ít chargeback hơn. Thay đổi này không tốn chi phí triển khai và dự kiến tăng ROAS dài hạn.</div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">5. Hàm ý chiến lược</h1>
+  <p>Các thay đổi về mô hình kỹ thuật đơn giản. Các thay đổi tổ chức khó hơn và quan trọng hơn.</p>
+
+  <h2 class="section">Dịch chuyển KPI chính từ D30 sang D180 / D365</h2>
+  <p>Mục tiêu ROAS D30 có cấu trúc đồng thuận với khai thác whale. Mục tiêu D180 hoặc D365 đồng thuận với sức khỏe hệ sinh thái. Cùng team, cùng ngân sách, cùng mô hình, được đo trên khung thời gian dài hơn, sẽ tự nhiên đưa ra các quyết định khác.</p>
+  <p><strong>Đây là thay đổi có hậu quả lớn nhất trong tài liệu này.</strong> Không có gì khác sẽ duy trì được nếu KPI cốt lõi tiếp tục là D30.</p>
+
+  <h2 class="section">Thêm chỉ số sức khỏe hệ sinh thái cùng cấp với doanh thu</h2>
+  <ul>
+    <li>Tỷ lệ whale-trên-audience (whale hoạt động so với người không whale tương tác với họ)</li>
+    <li>Audience retention trong nhóm không thanh toán (chỉ báo sớm cho whale churn 60–90 ngày sau)</li>
+    <li>Chỉ số cô đơn của whale (whale trong guild trống, whale không có đối thủ PvP)</li>
+    <li>Tỷ lệ whale bị đánh dấu kiệt quệ và tỷ lệ chargeback</li>
+  </ul>
+
+  <h2 class="section">Tách chức năng thu hút whale khỏi chức năng phúc lợi whale</h2>
+  <p>Một team đơn lẻ không thể đồng thời tối ưu khối lượng thu hút whale và phúc lợi whale. Ngành ngân hàng đã học bài học này một cách đau đớn sau năm 2008 khi phát vay và đánh giá rủi ro được tách thành hai chức năng riêng. F2P gaming chưa học bài học này — studio nào học trước sẽ có lợi thế bền vững.</p>
+
+  <div class="callout">
+    <div class="callout-title">Từ luận điểm sang vận hành</div>
+    <div class="callout-body">Lập luận ở trên là phần "vì sao". Tab <strong>Cẩm Nang Vận Hành</strong> là phần "làm thế nào" — kiến trúc, bốn phân khúc vận hành và các hành động cụ thể mà UA, liveops và team xuất bản thực hiện với từng phân khúc.</div>
+  </div>
+
+  <div class="footer-note">Kết thúc Lập Luận Chiến Lược. Chuyển sang tab "Cẩm Nang Vận Hành" để xem kiến trúc và hành động team.</div>
+
+</div>
+</div>
+<div class="tab-playbook">
+<div class="en">
+  <div class="eyebrow">Operational Playbook</div>
+  <h1 class="title">From Model to Platform</h1>
+  <p class="subtitle">Building shared predictive infrastructure that lets every operator team — UA, liveops, publishing — make smarter decisions on every game we ship</p>
+  <div class="meta">
+    Architecture &nbsp;·&nbsp; Four-Segment Operating Model &nbsp;·&nbsp; Team-Specific Playbooks
+    <hr>
+  </div>
+
+  <h1 class="section">The reframe: stop building models, start building infrastructure</h1>
+  <p class="lead">Today, every game we publish builds its pLTV from scratch. Each model is a one-off — useful for the game it serves, useless for the next one. The strategic shift is not "improve our pLTV model." It is "build the predictive infrastructure that every game can plug into, and that every operator team can act on."</p>
+
+  <div class="callout purple">
+    <div class="callout-title">The platform thesis</div>
+    <div class="callout-body">A feature store + two parallel predictive cascades + a four-segment decision layer becomes a reusable capability — not a single model. Ballistic Hero is the first deployment. Every subsequent game inherits the framework with one-quarter the build time and four times the operational sophistication.</div>
+  </div>
+
+  <h2 class="section">Why a feature store is the right substrate</h2>
+  <p>A feature store is a curated, versioned, queryable repository of user behavioral signals — the same raw inputs that any predictive model on the platform draws from. Building one for Ballistic Hero unlocks four properties no one-off model can offer:</p>
+  <ul>
+    <li><strong>Reusability.</strong> The same "shop browsing within 72 hours" feature serves the revenue model, the sustainability model, the distress model, and tomorrow's churn model.</li>
+    <li><strong>Consistency.</strong> Every team uses the same definition of "engaged user" or "whale." No more reconciling marketing dashboards against DS reports against liveops segmentation.</li>
+    <li><strong>Speed.</strong> Once the feature pool exists, building a new predictive model is a question of choosing a target and training — not re-engineering features for the fifth time.</li>
+    <li><strong>Cross-game leverage.</strong> Features defined for Ballistic Hero map directly to the next title. Genre-specific features (PvP behavior, guild dynamics) become a publishing-level asset.</li>
+  </ul>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">The architecture</h1>
+  <p>Three layers, each with a single clear responsibility. The diagram below shows how data flows from raw user behavior through to operator action.</p>
+
+  <div class="arch-diagram">
+    <svg viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram showing feature store flowing into two parallel cascades and a decision layer producing four segments">
+      <defs>
+        <marker id="arrow-en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <g>
+        <rect x="60" y="20" width="600" height="80" rx="10" fill="var(--purple-bg)" stroke="var(--purple)" stroke-width="1"/>
+        <text x="360" y="48" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="500" fill="var(--purple-text)">Layer 1 — Feature Store</text>
+        <text x="360" y="72" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="var(--purple-text)">Shared pool of D0–D3 behavioral signals (sessions, shop browsing, playtime, purchases, social)</text>
+        <text x="360" y="90" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="var(--purple-text)" opacity="0.75">~50 features · curated · versioned · cross-game</text>
+      </g>
+
+      <g stroke="var(--text-muted)" fill="none" stroke-width="1.2" color="var(--text-muted)">
+        <path d="M240 100 L240 145" marker-end="url(#arrow-en)"/>
+        <path d="M480 100 L480 145" marker-end="url(#arrow-en)"/>
+      </g>
+
+      <g>
+        <rect x="60" y="150" width="280" height="170" rx="10" fill="var(--success-bg)" stroke="var(--success)" stroke-width="1"/>
+        <text x="200" y="178" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="500" fill="var(--success)">Revenue Cascade</text>
+        <text x="200" y="196" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="var(--success)" opacity="0.85">(existing, kept as foundation)</text>
+
+        <rect x="80" y="215" width="240" height="38" rx="6" fill="var(--bg-surface)" stroke="var(--success)" stroke-width="0.5"/>
+        <text x="200" y="232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="var(--success)">M1: pred_rev_d3</text>
+        <text x="200" y="246" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--text-muted)">XGBoost regression</text>
+
+        <rect x="80" y="263" width="240" height="38" rx="6" fill="var(--bg-surface)" stroke="var(--success)" stroke-width="0.5"/>
+        <text x="200" y="280" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="var(--success)">M2: pred_rev_d30</text>
+        <text x="200" y="294" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--text-muted)">RandomForest, increment from D3</text>
+      </g>
+
+      <g>
+        <rect x="380" y="150" width="280" height="170" rx="10" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
+        <text x="520" y="178" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="500" fill="var(--accent-text)">Sustainability Cascade</text>
+        <text x="520" y="196" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="var(--accent-text)" opacity="0.85">(new, parallel architecture)</text>
+
+        <rect x="400" y="215" width="240" height="38" rx="6" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="0.5"/>
+        <text x="520" y="232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="var(--accent-text)">M3: pred_distress_prob</text>
+        <text x="520" y="246" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--text-muted)">Classifier, compulsive patterns</text>
+
+        <rect x="400" y="263" width="240" height="38" rx="6" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="0.5"/>
+        <text x="520" y="280" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="var(--accent-text)">M4: pred_sustained_months</text>
+        <text x="520" y="294" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--text-muted)">Survival analysis</text>
+      </g>
+
+      <g stroke="var(--text-muted)" fill="none" stroke-width="1.2" color="var(--text-muted)">
+        <path d="M200 320 L200 355 L340 355 L340 380" marker-end="url(#arrow-en)"/>
+        <path d="M520 320 L520 355 L380 355 L380 380" marker-end="url(#arrow-en)"/>
+      </g>
+
+      <g>
+        <rect x="60" y="385" width="600" height="60" rx="10" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1"/>
+        <text x="360" y="412" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="500" fill="var(--amber-text)">Layer 3 — Decision Layer</text>
+        <text x="360" y="432" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="var(--amber-text)">Combines revenue × sustainability into 2D matrix → assigns each user to one of four segments</text>
+      </g>
+
+      <g stroke="var(--text-muted)" fill="none" stroke-width="1.2" color="var(--text-muted)">
+        <path d="M360 445 L360 470" marker-end="url(#arrow-en)"/>
+      </g>
+
+      <g>
+        <rect x="60" y="475" width="140" height="50" rx="6" fill="var(--success-bg)" stroke="var(--success)" stroke-width="0.5"/>
+        <text x="130" y="495" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="var(--success)">S1: Champion</text>
+        <text x="130" y="510" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--success)" opacity="0.85">Hi rev × Hi sus</text>
+
+        <rect x="210" y="475" width="140" height="50" rx="6" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="0.5"/>
+        <text x="280" y="495" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="var(--danger)">S2: At-Risk</text>
+        <text x="280" y="510" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--danger)" opacity="0.85">Hi rev × Lo sus</text>
+
+        <rect x="360" y="475" width="140" height="50" rx="6" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="0.5"/>
+        <text x="430" y="495" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="var(--accent-text)">S3: Audience</text>
+        <text x="430" y="510" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--accent-text)" opacity="0.85">Lo rev × Hi sus</text>
+
+        <rect x="510" y="475" width="140" height="50" rx="6" fill="var(--neutral-bg)" stroke="var(--text-muted)" stroke-width="0.5"/>
+        <text x="580" y="495" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="var(--neutral-text)">S4: Drift</text>
+        <text x="580" y="510" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--neutral-text)" opacity="0.85">Lo rev × Lo sus</text>
+      </g>
+    </svg>
+    <div class="diagram-caption">Three layers, four output segments. The same architecture deploys to any game we publish — only the feature definitions are game-specific.</div>
+  </div>
+
+  <h2 class="section">How this answers the "feature overlap" concern</h2>
+  <p>A natural worry: if both cascades draw from the same feature pool, aren't we double-counting? The answer is no, and the reason matters.</p>
+
+  <div class="callout">
+    <div class="callout-title">The doctor and the X-ray</div>
+    <div class="callout-body">Two doctors look at the same chest X-ray. One is asked "is there a tumor?" The other is asked "is there pneumonia?" They use the same image, but they look for different patterns and reach different conclusions. The X-ray isn't redundant — it's just informative for both questions. Our two cascades work the same way: same input pool, different targets, different patterns extracted.</div>
+  </div>
+
+  <p>The differentiation happens in three places, not in feature isolation:</p>
+
+  <h3 class="section">1. Different target framing</h3>
+  <p>Revenue is a regression problem (how many dollars?). Sustainability is a survival problem (how many months until churn?). The mathematical structure of the two problems is fundamentally different, so the same input features get used in fundamentally different ways.</p>
+
+  <h3 class="section">2. Different feature transformations on shared raw signals</h3>
+  <p>The same raw signal serves both models, but expressed differently. The table below shows how four common signals split.</p>
+
+  <table class="feature-table">
+    <thead>
+      <tr><th>Raw signal</th><th>Revenue cascade uses</th><th>Sustainability cascade uses</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sessions D0–D3</td>
+        <td>Total count (predicts purchase volume)</td>
+        <td>Variance / regularity (predicts retention pattern)</td>
+      </tr>
+      <tr>
+        <td>Shop browsing D0–D3</td>
+        <td>Visit count (predicts purchase intent)</td>
+        <td>Visit-to-play ratio (predicts pay-without-play distress)</td>
+      </tr>
+      <tr>
+        <td>Playtime D0–D3</td>
+        <td>Sum (predicts engagement → spending)</td>
+        <td>Time-of-day distribution (predicts late-night compulsion)</td>
+      </tr>
+      <tr>
+        <td>Purchase events D0–D3</td>
+        <td>Sum + amount (direct revenue signal)</td>
+        <td>Time-since-install of first purchase (impulse vs deliberate)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="section">3. Combination at the decision layer, not by addition</h3>
+  <p>The two predictions are never summed into a single score. They're treated as independent axes in the 2D matrix that produces the four segments. This eliminates double-counting because each cell of the matrix is a distinct strategic action, not a sum of scores.</p>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">The four operational segments</h1>
+  <p>Every active user gets one segment label, refreshed daily. The label drives every operator decision — UA bidding, liveops events, support routing, monetization friction. The segments are the platform's operational primitive.</p>
+
+  <div class="segment-grid">
+    <div class="segment-card s1">
+      <div class="segment-tag">S1</div>
+      <div class="segment-name">Champion</div>
+      <div class="segment-desc">High predicted revenue × high sustainability. The whale we built the platform to find. Will spend significantly and stay 12+ months. Often becomes a guild leader and refers other players.</div>
+      <div class="segment-stats">~0.3–0.5% of users · ~55–65% of D365 LTV</div>
+    </div>
+    <div class="segment-card s2">
+      <div class="segment-tag">S2</div>
+      <div class="segment-name">At-Risk</div>
+      <div class="segment-desc">High predicted revenue × low sustainability (distress signals). Will spend a lot fast, then crash out, often with chargebacks. Indistinguishable from S1 in raw revenue alone — only the sustainability dimension separates them.</div>
+      <div class="segment-stats">~0.4–0.6% of users · ~15–20% of D30 rev, ~3–5% of D365 LTV</div>
+    </div>
+    <div class="segment-card s3">
+      <div class="segment-tag">S3</div>
+      <div class="segment-name">Audience</div>
+      <div class="segment-desc">Low predicted revenue × high sustainability. The product inventory. They don't pay, but they fill PvP queues, populate guilds, generate the social context that gives whale spending meaning.</div>
+      <div class="segment-stats">~30–35% of users · contribute ~0% direct rev, enable ~70% of whale rev</div>
+    </div>
+    <div class="segment-card s4">
+      <div class="segment-tag">S4</div>
+      <div class="segment-name">Drift</div>
+      <div class="segment-desc">Low predicted revenue × low sustainability. Won't spend, won't stay. Most users in our top markets fall here — and that's fine. The platform's job is to identify them quickly so we stop investing.</div>
+      <div class="segment-stats">~60–65% of users · negligible LTV contribution</div>
+    </div>
+  </div>
+
+  <p>These percentages are illustrative, projected from current Ballistic Hero data. The actual distribution will be calibrated against holdout data once the sustainability cascade is live.</p>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">Three operator playbooks</h1>
+  <p>The four segments mean different things to different teams. Below is what each team does with each segment, expressed as a concrete action — not a metric.</p>
+
+  <div class="playbook-block">
+    <div class="playbook-header">
+      <div class="playbook-icon ua">UA</div>
+      <div>
+        <div class="playbook-title">User Acquisition</div>
+        <div class="playbook-subtitle">Bidding, lookalike seeding, exclusion lists</div>
+      </div>
+    </div>
+
+    <div class="action-row"><div class="action-segment s1">S1 Champion</div><div class="action-text"><strong>Bid 80–100x baseline.</strong> Seed lookalike audiences from S1 only. This is the cohort that justifies aggressive UA spend. Track D180 ROAS by source channel.</div></div>
+    <div class="action-row"><div class="action-segment s2">S2 At-Risk</div><div class="action-text"><strong>Bid 15–25x baseline.</strong> Acquire opportunistically but never seed lookalikes from this segment. Apply CPI cap. Pass to liveops for friction interventions on day one.</div></div>
+    <div class="action-row"><div class="action-segment s3">S3 Audience</div><div class="action-text"><strong>Bid 0.4–0.8x baseline.</strong> This is a deliberate audience cultivation budget, not a "suppress to zero" decision. Without S3 inflow, S1 retention degrades 60–90 days later.</div></div>
+    <div class="action-row"><div class="action-segment s4">S4 Drift</div><div class="action-text"><strong>Bid 0.05–0.1x baseline.</strong> Hard exclude from lookalike seeds. No re-engagement campaigns. Reallocate budget to S1 lookalikes.</div></div>
+  </div>
+
+  <div class="playbook-block">
+    <div class="playbook-header">
+      <div class="playbook-icon live">LO</div>
+      <div>
+        <div class="playbook-title">LiveOps</div>
+        <div class="playbook-subtitle">Events, monetization design, intervention timing</div>
+      </div>
+    </div>
+
+    <div class="action-row"><div class="action-segment s1">S1 Champion</div><div class="action-text"><strong>Premium event tracks, exclusive cosmetics, leadership recognition.</strong> Make their status visible to other segments. They're paying for an audience — give them one.</div></div>
+    <div class="action-row"><div class="action-segment s2">S2 At-Risk</div><div class="action-text"><strong>Soft spending caps, cooling-off prompts on purchases over $X, "you've played 4 hours today" nudges.</strong> Counter-intuitively, this often improves their long-term retention. Studios that have measured it (Supercell, King) confirm distress-flagged whales who get friction churn less.</div></div>
+    <div class="action-row"><div class="action-segment s3">S3 Audience</div><div class="action-text"><strong>Free or low-cost engagement events, guild incentives, retention rewards.</strong> Their value is staying active and visible — design for that, not for monetization. Audience erosion is the leading indicator of whale churn.</div></div>
+    <div class="action-row"><div class="action-segment s4">S4 Drift</div><div class="action-text"><strong>Light onboarding optimization only.</strong> If they engage despite low predictions, the model can recompute. Otherwise, don't waste retention spend.</div></div>
+  </div>
+
+  <div class="playbook-block">
+    <div class="playbook-header">
+      <div class="playbook-icon pub">PB</div>
+      <div>
+        <div class="playbook-title">Publishing / Portfolio</div>
+        <div class="playbook-subtitle">Cross-game patterns, portfolio whale economics, new title strategy</div>
+      </div>
+    </div>
+
+    <div class="action-row"><div class="action-segment s1">S1 Champion</div><div class="action-text"><strong>Track cross-game S1 migration.</strong> Champions in one title often become champions in another within the same publisher. Build a portfolio-level S1 lookalike audience that spans titles.</div></div>
+    <div class="action-row"><div class="action-segment s2">S2 At-Risk</div><div class="action-text"><strong>Portfolio-level distress signal.</strong> S2 chargeback rates are a leading indicator of regulatory and reputational risk. Track them across titles. A spike in any title is an early warning for the publishing brand.</div></div>
+    <div class="action-row"><div class="action-segment s3">S3 Audience</div><div class="action-text"><strong>Audience health benchmarks across the portfolio.</strong> Games with healthy S3:S1 ratios (&gt;40:1) sustain whale revenue 18+ months. Games with degraded ratios (&lt;15:1) typically see whale revenue collapse within 6 months. This becomes a portfolio risk metric.</div></div>
+    <div class="action-row"><div class="action-segment s4">S4 Drift</div><div class="action-text"><strong>Cross-game UA efficiency benchmark.</strong> A high S4 share in any title indicates UA channel mismatch — relevant for portfolio-level media planning.</div></div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">What this changes about how we observe games</h1>
+  <p>With the four-segment platform live, the questions operators ask change. Instead of "what was D30 ROAS?" the questions become:</p>
+  <ul>
+    <li><strong>Is the S3:S1 ratio healthy?</strong> If audience-to-champion ratio drops, whale revenue will follow within 90 days.</li>
+    <li><strong>Is the S2 share growing?</strong> If at-risk share is rising, our UA targeting is drifting toward distressed cohorts. Adjust lookalike seeds.</li>
+    <li><strong>Are S1 champions cross-pollinating with the audience?</strong> Champions who lead guilds, win PvP visibly, get recognized by S3 — that's the loop the business depends on.</li>
+    <li><strong>Where do S2 users come from?</strong> Channel-level breakdown reveals which UA sources deliver healthy vs. distressed cohorts.</li>
+  </ul>
+
+  <p>These are not new dashboards — they are <strong>new questions</strong> that the platform now allows. The questions themselves are the deliverable.</p>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">Staged rollout</h1>
+  <p>The full architecture doesn't have to ship at once. Each stage delivers operational value independently and can be evaluated before committing to the next.</p>
+
+  <div class="stage-timeline">
+    <div class="stage-item done">
+      <div class="stage-label">Stage 0 · Done</div>
+      <div class="stage-title">Revenue cascade in production</div>
+      <div class="stage-desc">Existing pLTV model (Mixed C: XGBoost + RandomForest), R² = 0.5368, 96.5% top-decile capture. This is the foundation everything else builds on.</div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-label">Stage 1 · Q1</div>
+      <div class="stage-title">Stand up the feature store</div>
+      <div class="stage-desc">Migrate revenue cascade features into a curated, versioned feature store. Define ownership, refresh cadence, schema. This is unglamorous infrastructure work that unlocks everything downstream.</div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-label">Stage 2 · Q1–Q2</div>
+      <div class="stage-title">Build the distress classifier (M3)</div>
+      <div class="stage-desc">First sustainability signal. Classification target, fastest to label (chargebacks, refund rates, rapid escalation patterns). Begin exclusion of distress-flagged users from lookalike seeds — this is the highest-leverage UA change in the entire proposal.</div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-label">Stage 3 · Q2</div>
+      <div class="stage-title">Add the four-segment decision layer</div>
+      <div class="stage-desc">Even with M4 not yet built, M3 alone enables three of four segments. UA gets new bid logic, liveops gets distress-triggered interventions. First measurable lift visible here.</div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-label">Stage 4 · Q2–Q3</div>
+      <div class="stage-title">Build sustained-months survival model (M4)</div>
+      <div class="stage-desc">Survival analysis on labeled cohorts (need ~6 months of post-acquisition data). Once live, all four segments have full predictions. Begin tracking S3:S1 ratio as a portfolio-level health metric.</div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-label">Stage 5 · Q3+</div>
+      <div class="stage-title">Port to the second game</div>
+      <div class="stage-desc">First test of cross-game reusability. Most features should map directly. Time-to-deploy on the second game should be one quarter or less — and that's the proof the platform thesis is real.</div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-title">Bottom line</div>
+    <div class="callout-body">
+      <p>We are not building a better pLTV model. We are building the infrastructure that lets every game we publish make smarter, more humane, and more profitable decisions about every user we acquire.</p>
+      <p>The architecture is straightforward. The organizational shift it enables — from one-off models to reusable platform, from D30 extraction to ecosystem cultivation, from reactive ROAS chasing to proactive segment-level decisions — is what compounds.</p>
+    </div>
+  </div>
+
+  <div class="footer-note">End of Operational Playbook. Switch to "Strategic Case" tab for the underlying argument.</div>
+
+</div>
+<div class="vn">
+  <div class="eyebrow">Cẩm Nang Vận Hành</div>
+  <h1 class="title">Từ Mô Hình Đến Nền Tảng</h1>
+  <p class="subtitle">Xây dựng hạ tầng dự đoán dùng chung, giúp mọi team vận hành — UA, liveops, xuất bản — đưa ra quyết định thông minh hơn trên mọi game chúng ta phát hành</p>
+  <div class="meta">
+    Kiến Trúc &nbsp;·&nbsp; Mô Hình Vận Hành Bốn Phân Khúc &nbsp;·&nbsp; Cẩm Nang Riêng Cho Từng Team
+    <hr>
+  </div>
+
+  <h1 class="section">Định hướng mới: ngừng xây mô hình, bắt đầu xây hạ tầng</h1>
+  <p class="lead">Hiện nay, mỗi game chúng ta phát hành đều xây pLTV từ đầu. Mỗi mô hình là một sản phẩm dùng một lần — hữu ích cho game phục vụ, vô dụng cho game tiếp theo. Sự dịch chuyển chiến lược không phải là "cải thiện mô hình pLTV của chúng ta". Mà là "xây dựng hạ tầng dự đoán mà mọi game có thể cắm vào, và mọi team vận hành có thể hành động theo".</p>
+
+  <div class="callout purple">
+    <div class="callout-title">Luận điểm về nền tảng</div>
+    <div class="callout-body">Một feature store + hai cascade dự đoán song song + một lớp quyết định bốn phân khúc trở thành một năng lực có thể tái sử dụng — không phải một mô hình đơn lẻ. Ballistic Hero là lần triển khai đầu tiên. Mỗi game tiếp theo kế thừa framework với một phần tư thời gian xây dựng và bốn lần độ tinh vi vận hành.</div>
+  </div>
+
+  <h2 class="section">Vì sao feature store là nền tảng đúng</h2>
+  <p>Feature store là một kho lưu trữ tín hiệu hành vi người dùng được tuyển chọn, có version, có thể truy vấn — chính những đầu vào thô mà bất kỳ mô hình dự đoán nào trên nền tảng đều sử dụng. Xây dựng một cái cho Ballistic Hero mở khóa bốn thuộc tính mà không mô hình đơn lẻ nào có:</p>
+  <ul>
+    <li><strong>Khả năng tái sử dụng.</strong> Cùng một feature "shop browsing trong 72 giờ" phục vụ mô hình doanh thu, mô hình bền vững, mô hình kiệt quệ và mô hình churn của ngày mai.</li>
+    <li><strong>Tính nhất quán.</strong> Mọi team dùng cùng định nghĩa "user tương tác" hay "whale". Không còn việc đối chiếu dashboard marketing với báo cáo DS với phân khúc liveops.</li>
+    <li><strong>Tốc độ.</strong> Một khi feature pool tồn tại, xây mô hình dự đoán mới chỉ là chọn target và huấn luyện — không phải re-engineer features lần thứ năm.</li>
+    <li><strong>Đòn bẩy đa game.</strong> Features định nghĩa cho Ballistic Hero map trực tiếp sang title tiếp theo. Features đặc thù thể loại (hành vi PvP, dynamics guild) trở thành tài sản cấp xuất bản.</li>
+  </ul>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">Kiến trúc</h1>
+  <p>Ba lớp, mỗi lớp có một trách nhiệm rõ ràng. Sơ đồ dưới đây cho thấy dữ liệu chảy từ hành vi người dùng thô đến hành động của operator.</p>
+
+  <div class="arch-diagram">
+    <svg viewBox="0 0 720 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ kiến trúc">
+      <defs>
+        <marker id="arrow-vn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <g>
+        <rect x="60" y="20" width="600" height="80" rx="10" fill="var(--purple-bg)" stroke="var(--purple)" stroke-width="1"/>
+        <text x="360" y="48" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="500" fill="var(--purple-text)">Lớp 1 — Feature Store</text>
+        <text x="360" y="72" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="var(--purple-text)">Pool dùng chung của tín hiệu hành vi D0–D3 (sessions, shop browsing, playtime, purchases, social)</text>
+        <text x="360" y="90" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="var(--purple-text)" opacity="0.75">~50 features · tuyển chọn · có version · đa game</text>
+      </g>
+
+      <g stroke="var(--text-muted)" fill="none" stroke-width="1.2" color="var(--text-muted)">
+        <path d="M240 100 L240 145" marker-end="url(#arrow-vn)"/>
+        <path d="M480 100 L480 145" marker-end="url(#arrow-vn)"/>
+      </g>
+
+      <g>
+        <rect x="60" y="150" width="280" height="170" rx="10" fill="var(--success-bg)" stroke="var(--success)" stroke-width="1"/>
+        <text x="200" y="178" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="500" fill="var(--success)">Cascade Doanh Thu</text>
+        <text x="200" y="196" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="var(--success)" opacity="0.85">(hiện có, làm nền tảng)</text>
+
+        <rect x="80" y="215" width="240" height="38" rx="6" fill="var(--bg-surface)" stroke="var(--success)" stroke-width="0.5"/>
+        <text x="200" y="232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="var(--success)">M1: pred_rev_d3</text>
+        <text x="200" y="246" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--text-muted)">XGBoost regression</text>
+
+        <rect x="80" y="263" width="240" height="38" rx="6" fill="var(--bg-surface)" stroke="var(--success)" stroke-width="0.5"/>
+        <text x="200" y="280" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="var(--success)">M2: pred_rev_d30</text>
+        <text x="200" y="294" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--text-muted)">RandomForest, increment từ D3</text>
+      </g>
+
+      <g>
+        <rect x="380" y="150" width="280" height="170" rx="10" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="1"/>
+        <text x="520" y="178" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="500" fill="var(--accent-text)">Cascade Bền Vững</text>
+        <text x="520" y="196" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="var(--accent-text)" opacity="0.85">(mới, kiến trúc song song)</text>
+
+        <rect x="400" y="215" width="240" height="38" rx="6" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="0.5"/>
+        <text x="520" y="232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="var(--accent-text)">M3: pred_distress_prob</text>
+        <text x="520" y="246" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--text-muted)">Classifier, mẫu hình ám ảnh</text>
+
+        <rect x="400" y="263" width="240" height="38" rx="6" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="0.5"/>
+        <text x="520" y="280" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="var(--accent-text)">M4: pred_sustained_months</text>
+        <text x="520" y="294" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--text-muted)">Survival analysis</text>
+      </g>
+
+      <g stroke="var(--text-muted)" fill="none" stroke-width="1.2" color="var(--text-muted)">
+        <path d="M200 320 L200 355 L340 355 L340 380" marker-end="url(#arrow-vn)"/>
+        <path d="M520 320 L520 355 L380 355 L380 380" marker-end="url(#arrow-vn)"/>
+      </g>
+
+      <g>
+        <rect x="60" y="385" width="600" height="60" rx="10" fill="var(--amber-bg)" stroke="var(--amber)" stroke-width="1"/>
+        <text x="360" y="412" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="500" fill="var(--amber-text)">Lớp 3 — Lớp Quyết Định</text>
+        <text x="360" y="432" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="var(--amber-text)">Kết hợp doanh thu × bền vững thành ma trận 2D → gán mỗi user vào một trong bốn phân khúc</text>
+      </g>
+
+      <g stroke="var(--text-muted)" fill="none" stroke-width="1.2" color="var(--text-muted)">
+        <path d="M360 445 L360 470" marker-end="url(#arrow-vn)"/>
+      </g>
+
+      <g>
+        <rect x="60" y="475" width="140" height="50" rx="6" fill="var(--success-bg)" stroke="var(--success)" stroke-width="0.5"/>
+        <text x="130" y="495" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="var(--success)">S1: Champion</text>
+        <text x="130" y="510" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--success)" opacity="0.85">DT cao × Bền cao</text>
+
+        <rect x="210" y="475" width="140" height="50" rx="6" fill="var(--danger-bg)" stroke="var(--danger)" stroke-width="0.5"/>
+        <text x="280" y="495" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="var(--danger)">S2: At-Risk</text>
+        <text x="280" y="510" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--danger)" opacity="0.85">DT cao × Bền thấp</text>
+
+        <rect x="360" y="475" width="140" height="50" rx="6" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="0.5"/>
+        <text x="430" y="495" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="var(--accent-text)">S3: Audience</text>
+        <text x="430" y="510" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--accent-text)" opacity="0.85">DT thấp × Bền cao</text>
+
+        <rect x="510" y="475" width="140" height="50" rx="6" fill="var(--neutral-bg)" stroke="var(--text-muted)" stroke-width="0.5"/>
+        <text x="580" y="495" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="500" fill="var(--neutral-text)">S4: Drift</text>
+        <text x="580" y="510" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="var(--neutral-text)" opacity="0.85">DT thấp × Bền thấp</text>
+      </g>
+    </svg>
+    <div class="diagram-caption">Ba lớp, bốn phân khúc đầu ra. Cùng kiến trúc triển khai cho mọi game chúng ta phát hành — chỉ định nghĩa feature là đặc thù cho từng game.</div>
+  </div>
+
+  <h2 class="section">Cách giải quyết lo ngại "trùng lặp feature"</h2>
+  <p>Một lo ngại tự nhiên: nếu cả hai cascade lấy từ cùng feature pool, chúng ta có đếm hai lần không? Câu trả lời là không, và lý do quan trọng.</p>
+
+  <div class="callout">
+    <div class="callout-title">Bác sĩ và phim X-quang</div>
+    <div class="callout-body">Hai bác sĩ nhìn cùng một phim X-quang ngực. Một người được hỏi "có khối u không?" Người kia được hỏi "có viêm phổi không?" Họ dùng cùng hình ảnh, nhưng tìm các mẫu hình khác nhau và đi đến kết luận khác nhau. Phim X-quang không thừa — nó đơn giản là cung cấp thông tin cho cả hai câu hỏi. Hai cascade của chúng ta hoạt động tương tự: cùng pool đầu vào, mục tiêu khác nhau, mẫu hình trích xuất khác nhau.</div>
+  </div>
+
+  <p>Sự khác biệt xảy ra ở ba nơi, không phải bằng cách cô lập feature:</p>
+
+  <h3 class="section">1. Cách định khung mục tiêu khác nhau</h3>
+  <p>Doanh thu là bài toán regression (bao nhiêu đô?). Bền vững là bài toán survival (bao nhiêu tháng đến churn?). Cấu trúc toán học của hai bài toán cơ bản khác nhau, nên cùng feature đầu vào được dùng theo cách cơ bản khác nhau.</p>
+
+  <h3 class="section">2. Biến đổi feature khác nhau trên tín hiệu thô dùng chung</h3>
+  <p>Cùng tín hiệu thô phục vụ cả hai mô hình, nhưng được biểu diễn khác nhau. Bảng dưới đây cho thấy bốn tín hiệu phổ biến tách như thế nào.</p>
+
+  <table class="feature-table">
+    <thead>
+      <tr><th>Tín hiệu thô</th><th>Cascade doanh thu dùng</th><th>Cascade bền vững dùng</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sessions D0–D3</td>
+        <td>Tổng số (dự đoán khối lượng mua)</td>
+        <td>Variance / đều đặn (dự đoán mẫu retention)</td>
+      </tr>
+      <tr>
+        <td>Shop browsing D0–D3</td>
+        <td>Số lần thăm (dự đoán ý định mua)</td>
+        <td>Tỷ lệ thăm/chơi (dự đoán pay-without-play)</td>
+      </tr>
+      <tr>
+        <td>Playtime D0–D3</td>
+        <td>Tổng (dự đoán engagement → spending)</td>
+        <td>Phân bổ theo giờ (dự đoán ám ảnh đêm khuya)</td>
+      </tr>
+      <tr>
+        <td>Purchase events D0–D3</td>
+        <td>Tổng + số tiền (tín hiệu doanh thu trực tiếp)</td>
+        <td>Time-since-install lần mua đầu (xung động vs cân nhắc)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="section">3. Kết hợp ở lớp quyết định, không phải bằng cộng</h3>
+  <p>Hai dự đoán không bao giờ được cộng thành một điểm duy nhất. Chúng được coi là các trục độc lập trong ma trận 2D tạo ra bốn phân khúc. Điều này loại bỏ việc đếm hai lần vì mỗi ô của ma trận là một hành động chiến lược riêng biệt, không phải tổng các điểm.</p>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">Bốn phân khúc vận hành</h1>
+  <p>Mọi user hoạt động đều có một nhãn phân khúc, làm mới hàng ngày. Nhãn này điều khiển mọi quyết định vận hành — đặt giá thầu UA, sự kiện liveops, định tuyến hỗ trợ, ma sát monetization. Bốn phân khúc là primitive vận hành của nền tảng.</p>
+
+  <div class="segment-grid">
+    <div class="segment-card s1">
+      <div class="segment-tag">S1</div>
+      <div class="segment-name">Champion</div>
+      <div class="segment-desc">Doanh thu dự đoán cao × bền vững cao. Whale chúng ta xây nền tảng để tìm. Sẽ chi đáng kể và ở lại 12+ tháng. Thường trở thành leader guild và refer người chơi khác.</div>
+      <div class="segment-stats">~0.3–0.5% users · ~55–65% LTV D365</div>
+    </div>
+    <div class="segment-card s2">
+      <div class="segment-tag">S2</div>
+      <div class="segment-name">At-Risk</div>
+      <div class="segment-desc">Doanh thu dự đoán cao × bền vững thấp (tín hiệu kiệt quệ). Sẽ chi nhiều nhanh, rồi crash, thường có chargeback. Không phân biệt được với S1 chỉ qua doanh thu thô — chỉ chiều bền vững mới tách ra.</div>
+      <div class="segment-stats">~0.4–0.6% users · ~15–20% DT D30, ~3–5% LTV D365</div>
+    </div>
+    <div class="segment-card s3">
+      <div class="segment-tag">S3</div>
+      <div class="segment-name">Audience</div>
+      <div class="segment-desc">Doanh thu dự đoán thấp × bền vững cao. Kho hàng sản phẩm. Họ không trả tiền, nhưng họ điền queue PvP, populate guild, tạo bối cảnh xã hội cho chi tiêu của whale có ý nghĩa.</div>
+      <div class="segment-stats">~30–35% users · ~0% DT trực tiếp, enable ~70% DT whale</div>
+    </div>
+    <div class="segment-card s4">
+      <div class="segment-tag">S4</div>
+      <div class="segment-name">Drift</div>
+      <div class="segment-desc">Doanh thu dự đoán thấp × bền vững thấp. Không trả tiền, không ở lại. Phần lớn user ở thị trường top của chúng ta nằm đây — và điều đó ổn. Việc của nền tảng là nhận diện họ nhanh để ngừng đầu tư.</div>
+      <div class="segment-stats">~60–65% users · đóng góp LTV không đáng kể</div>
+    </div>
+  </div>
+
+  <p>Các tỷ lệ phần trăm này là minh họa, dự phóng từ dữ liệu Ballistic Hero hiện tại. Phân bổ thực tế sẽ được hiệu chỉnh trên dữ liệu holdout khi cascade bền vững vận hành.</p>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">Ba cẩm nang vận hành</h1>
+  <p>Bốn phân khúc có ý nghĩa khác nhau với các team khác nhau. Dưới đây là điều mỗi team làm với từng phân khúc, biểu hiện như một hành động cụ thể — không phải một metric.</p>
+
+  <div class="playbook-block">
+    <div class="playbook-header">
+      <div class="playbook-icon ua">UA</div>
+      <div>
+        <div class="playbook-title">User Acquisition</div>
+        <div class="playbook-subtitle">Đặt giá thầu, seed lookalike, danh sách loại trừ</div>
+      </div>
+    </div>
+
+    <div class="action-row"><div class="action-segment s1">S1 Champion</div><div class="action-text"><strong>Đặt giá thầu 80–100x baseline.</strong> Seed lookalike audience chỉ từ S1. Đây là cohort biện minh cho chi UA mạnh. Theo dõi ROAS D180 theo channel.</div></div>
+    <div class="action-row"><div class="action-segment s2">S2 At-Risk</div><div class="action-text"><strong>Đặt giá thầu 15–25x baseline.</strong> Thu hút cơ hội nhưng không bao giờ seed lookalike từ phân khúc này. Áp CPI cap. Chuyển sang liveops để can thiệp ma sát ngay ngày một.</div></div>
+    <div class="action-row"><div class="action-segment s3">S3 Audience</div><div class="action-text"><strong>Đặt giá thầu 0.4–0.8x baseline.</strong> Đây là ngân sách cố ý nuôi dưỡng audience, không phải quyết định "suppress về 0". Không có inflow S3, retention S1 sẽ giảm 60–90 ngày sau.</div></div>
+    <div class="action-row"><div class="action-segment s4">S4 Drift</div><div class="action-text"><strong>Đặt giá thầu 0.05–0.1x baseline.</strong> Loại cứng khỏi seed lookalike. Không re-engagement campaign. Phân bổ lại ngân sách sang lookalike S1.</div></div>
+  </div>
+
+  <div class="playbook-block">
+    <div class="playbook-header">
+      <div class="playbook-icon live">LO</div>
+      <div>
+        <div class="playbook-title">LiveOps</div>
+        <div class="playbook-subtitle">Sự kiện, thiết kế monetization, thời điểm can thiệp</div>
+      </div>
+    </div>
+
+    <div class="action-row"><div class="action-segment s1">S1 Champion</div><div class="action-text"><strong>Track sự kiện premium, cosmetic độc quyền, công nhận leadership.</strong> Làm cho địa vị của họ hữu hình với các phân khúc khác. Họ đang trả tiền cho audience — hãy cho họ một audience.</div></div>
+    <div class="action-row"><div class="action-segment s2">S2 At-Risk</div><div class="action-text"><strong>Hạn mức chi tiêu mềm, prompt cooling-off cho purchases trên $X, nudge "bạn đã chơi 4 giờ hôm nay".</strong> Ngược trực giác, điều này thường cải thiện retention dài hạn của họ. Studio đã đo (Supercell, King) xác nhận whale bị flag distress nhận ma sát churn ít hơn.</div></div>
+    <div class="action-row"><div class="action-segment s3">S3 Audience</div><div class="action-text"><strong>Sự kiện engagement miễn phí hoặc chi phí thấp, ưu đãi guild, phần thưởng retention.</strong> Giá trị của họ là duy trì hoạt động và hữu hình — thiết kế cho điều đó, không phải monetization. Xói mòn audience là chỉ báo sớm cho whale churn.</div></div>
+    <div class="action-row"><div class="action-segment s4">S4 Drift</div><div class="action-text"><strong>Chỉ tối ưu onboarding nhẹ.</strong> Nếu họ tương tác bất chấp dự đoán thấp, mô hình có thể tính lại. Nếu không, đừng lãng phí chi phí retention.</div></div>
+  </div>
+
+  <div class="playbook-block">
+    <div class="playbook-header">
+      <div class="playbook-icon pub">PB</div>
+      <div>
+        <div class="playbook-title">Xuất Bản / Portfolio</div>
+        <div class="playbook-subtitle">Mẫu hình đa game, kinh tế whale toàn portfolio, chiến lược title mới</div>
+      </div>
+    </div>
+
+    <div class="action-row"><div class="action-segment s1">S1 Champion</div><div class="action-text"><strong>Track migration S1 đa game.</strong> Champion ở title này thường trở thành champion ở title khác cùng publisher. Xây lookalike audience S1 cấp portfolio xuyên các title.</div></div>
+    <div class="action-row"><div class="action-segment s2">S2 At-Risk</div><div class="action-text"><strong>Tín hiệu distress cấp portfolio.</strong> Tỷ lệ chargeback S2 là chỉ báo sớm cho rủi ro pháp lý và uy tín. Track xuyên các title. Spike ở bất kỳ title nào là cảnh báo sớm cho thương hiệu xuất bản.</div></div>
+    <div class="action-row"><div class="action-segment s3">S3 Audience</div><div class="action-text"><strong>Benchmark sức khỏe audience xuyên portfolio.</strong> Game có tỷ lệ S3:S1 lành mạnh (&gt;40:1) duy trì doanh thu whale 18+ tháng. Game có tỷ lệ suy giảm (&lt;15:1) thường thấy doanh thu whale sụp đổ trong 6 tháng. Đây trở thành metric rủi ro portfolio.</div></div>
+    <div class="action-row"><div class="action-segment s4">S4 Drift</div><div class="action-text"><strong>Benchmark hiệu quả UA đa game.</strong> Tỷ lệ S4 cao ở bất kỳ title nào chỉ ra channel UA không khớp — liên quan đến lập kế hoạch media cấp portfolio.</div></div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">Điều này thay đổi cách chúng ta quan sát game</h1>
+  <p>Với nền tảng bốn phân khúc đi vào hoạt động, các câu hỏi mà operator hỏi thay đổi. Thay vì "ROAS D30 là bao nhiêu?" các câu hỏi trở thành:</p>
+  <ul>
+    <li><strong>Tỷ lệ S3:S1 có lành mạnh không?</strong> Nếu tỷ lệ audience-trên-champion giảm, doanh thu whale sẽ theo sau trong 90 ngày.</li>
+    <li><strong>Tỷ lệ S2 có đang tăng không?</strong> Nếu tỷ lệ at-risk đang tăng, targeting UA của chúng ta đang trôi dạt sang cohort kiệt quệ. Điều chỉnh seed lookalike.</li>
+    <li><strong>Champion S1 có tương tác chéo với audience không?</strong> Champion lead guild, thắng PvP rõ ràng, được S3 công nhận — đó là vòng lặp doanh nghiệp phụ thuộc vào.</li>
+    <li><strong>User S2 đến từ đâu?</strong> Phân tích cấp channel tiết lộ nguồn UA nào mang lại cohort lành mạnh vs kiệt quệ.</li>
+  </ul>
+
+  <p>Đây không phải dashboard mới — chúng là <strong>câu hỏi mới</strong> mà nền tảng giờ cho phép. Bản thân các câu hỏi mới là deliverable.</p>
+
+  <div class="section-divider"></div>
+
+  <h1 class="section">Triển khai theo giai đoạn</h1>
+  <p>Toàn bộ kiến trúc không cần ship cùng lúc. Mỗi giai đoạn mang lại giá trị vận hành độc lập và có thể đánh giá trước khi cam kết giai đoạn tiếp theo.</p>
+
+  <div class="stage-timeline">
+    <div class="stage-item done">
+      <div class="stage-label">Giai đoạn 0 · Hoàn thành</div>
+      <div class="stage-title">Cascade doanh thu trong production</div>
+      <div class="stage-desc">Mô hình pLTV hiện tại (Mixed C: XGBoost + RandomForest), R² = 0.5368, 96.5% top-decile capture. Đây là nền tảng mọi thứ khác xây trên.</div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-label">Giai đoạn 1 · Q1</div>
+      <div class="stage-title">Đứng dậy feature store</div>
+      <div class="stage-desc">Migrate features cascade doanh thu vào feature store tuyển chọn, có version. Định nghĩa quyền sở hữu, nhịp refresh, schema. Đây là việc hạ tầng không hấp dẫn nhưng mở khóa mọi thứ downstream.</div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-label">Giai đoạn 2 · Q1–Q2</div>
+      <div class="stage-title">Xây classifier distress (M3)</div>
+      <div class="stage-desc">Tín hiệu bền vững đầu tiên. Mục tiêu classification, nhanh nhất để label (chargeback, refund rate, mẫu hình leo thang nhanh). Bắt đầu loại user bị flag distress khỏi seed lookalike — đây là thay đổi UA có đòn bẩy lớn nhất trong toàn bộ đề xuất.</div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-label">Giai đoạn 3 · Q2</div>
+      <div class="stage-title">Thêm lớp quyết định bốn phân khúc</div>
+      <div class="stage-desc">Ngay cả khi M4 chưa được xây, M3 một mình cho phép ba trên bốn phân khúc. UA có logic đặt giá thầu mới, liveops có can thiệp kích hoạt bởi distress. Lift đo lường được đầu tiên hữu hình ở đây.</div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-label">Giai đoạn 4 · Q2–Q3</div>
+      <div class="stage-title">Xây mô hình survival sustained-months (M4)</div>
+      <div class="stage-desc">Survival analysis trên cohort đã label (cần ~6 tháng dữ liệu sau thu hút). Một khi vận hành, cả bốn phân khúc có dự đoán đầy đủ. Bắt đầu track tỷ lệ S3:S1 như metric sức khỏe cấp portfolio.</div>
+    </div>
+    <div class="stage-item">
+      <div class="stage-label">Giai đoạn 5 · Q3+</div>
+      <div class="stage-title">Port sang game thứ hai</div>
+      <div class="stage-desc">Test đầu tiên của tái sử dụng đa game. Phần lớn features sẽ map trực tiếp. Thời gian deploy lên game thứ hai nên là một quý hoặc ít hơn — và đó là bằng chứng luận điểm nền tảng có thật.</div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-title">Kết luận</div>
+    <div class="callout-body">
+      <p>Chúng ta không xây mô hình pLTV tốt hơn. Chúng ta xây hạ tầng cho phép mọi game chúng ta phát hành đưa ra quyết định thông minh hơn, nhân văn hơn và sinh lợi hơn về mọi user chúng ta thu hút.</p>
+      <p>Kiến trúc đơn giản. Sự dịch chuyển tổ chức nó cho phép — từ mô hình một lần sang nền tảng tái sử dụng, từ khai thác D30 sang nuôi dưỡng hệ sinh thái, từ chạy theo ROAS phản ứng sang quyết định chủ động cấp phân khúc — chính là điều nhân lên.</p>
+    </div>
+  </div>
+
+  <div class="footer-note">Kết thúc Cẩm Nang Vận Hành. Chuyển sang tab "Lập Luận Chiến Lược" để xem lập luận nền tảng.</div>
+
+</div>
+</div>
+</main>
+<script>
+document.querySelectorAll('[data-lang-set]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.dataset.langSet;
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'vn' ? 'vi' : 'en');
+    document.querySelectorAll('[data-lang-set]').forEach(b => {
+      b.classList.toggle('active', b.dataset.langSet === lang);
+    });
+  });
+});
+document.querySelectorAll('[data-theme-set]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const theme = btn.dataset.themeSet;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('[data-theme-set]').forEach(b => {
+      b.classList.toggle('active', b.dataset.themeSet === theme);
+    });
+  });
+});
+document.querySelectorAll('[data-tab-set]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tabSet;
+    document.documentElement.setAttribute('data-tab', tab);
+    document.querySelectorAll('[data-tab-set]').forEach(b => {
+      b.classList.toggle('active', b.dataset.tabSet === tab);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
